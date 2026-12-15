@@ -8,6 +8,7 @@
   html { scroll-behavior: smooth; }
   body { @apply bg-neutral-950 text-neutral-100 font-sans antialiased; }
   ::selection { @apply bg-primary-500/30 text-white; }
+  main > section[id] { @apply scroll-mt-16 md:scroll-mt-20; }
 }
 
 @layer components {

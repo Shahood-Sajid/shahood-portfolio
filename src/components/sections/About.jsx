@@ -11,7 +11,7 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Profile Image */}
-          <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative">
             <div className="relative w-full max-w-md mx-auto">
               {/* Glow Effect */}
@@ -25,7 +25,7 @@ export default function About() {
           </motion.div>
 
           {/* Bio Content */}
-          <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}>
             {/* Quick Info */}
             <div className="flex flex-wrap gap-4 mb-6 text-sm text-neutral-500 dark:text-neutral-400">

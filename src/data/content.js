@@ -1,10 +1,10 @@
 export const personalInfo = {
-  name: "Your Full Name",
-  title: "Full Stack Developer",
-  email: "your.email@example.com",
+  name: "Shahood Sajid",
+  title: "AI Engineer",
+  email: "shahoodsajid77.com",
   phone: "+1 (555) 123-4567",
-  location: "City, Country",
-  bio: `I'm a passionate developer with X years of experience...
+  location: "Karachi, Pakistan",
+  bio: `I'm a passionate developer with 2 years of experience...
         
         Throughout my career, I've worked with startups and enterprises...
         
@@ -15,9 +15,9 @@ export const personalInfo = {
 };
 
 export const socialLinks = {
-  linkedin: "https://linkedin.com/in/yourprofile",
-  github: "https://github.com/yourusername",
-  upwork: "https://www.upwork.com/freelancers/yourprofile",
+  linkedin: "https://www.linkedin.com/in/shahood-sajid-22b0b5212/?skipRedirect=true",
+  github: "https://github.com/Shahood-Sajid",
+  upwork: "https://www.upwork.com/freelancers/~011236745cc3e72241",
   twitter: "",
 };
 
@@ -68,23 +68,23 @@ export const education = [
   {
     id: 1,
     degree: "BS in Computer Science",
-    institution: "University Name",
-    startYear: "2016",
-    endYear: "2020",
-    location: "City, Country",
-    achievements: ["GPA: 3.8/4.0", "Dean's List"],
+    institution: "Bahria University",
+    startYear: "2019",
+    endYear: "2023",
+    location: "Karachi, Pakistan",
+    achievements: ["GPA: 3.21/4.0"],
   },
 ];
 
 export const skills = {
   technical: [
-    { name: "JavaScript", level: 90 },
-    { name: "React", level: 90 },
-    { name: "Node.js", level: 85 },
-    { name: "Python", level: 75 },
-    { name: "PostgreSQL", level: 80 },
+    { name: "Python", level: 90 },
+    { name: "Flask API", level: 90 },
+    { name: "Fast API", level: 85 },
+    { name: "MongoDB", level: 75 },
+    { name: "RAG", level: 80 },
   ],
-  tools: ["Git", "Docker", "AWS", "Figma", "VS Code"],
+  tools: ["Git", "Docker", "Groq", "Langchain", "Claude Code", "Windsurf/Cursor"],
   soft: ["Problem Solving", "Communication", "Team Collaboration"],
 };
 
@@ -122,12 +122,12 @@ export const projects = [
 ];
 
 export const upworkProfile = {
-  profileUrl: "https://www.upwork.com/freelancers/yourprofile",
+  profileUrl: "https://www.upwork.com/freelancers/~011236745cc3e72241",
   jobSuccess: 100,
-  totalEarnings: "$10K+",
-  totalHours: 500,
-  badge: "Top Rated",
-  completedJobs: 25,
+  totalEarnings: "$1K+",
+  totalHours: 47,
+  badge: "Rising Talent",
+  completedJobs: 6,
 };
 
 export const testimonials = [
@@ -150,7 +150,7 @@ export const testimonials = [
 ];
 
 export const stats = [
-  { label: "Years Experience", value: "5+" },
+  { label: "Years Experience", value: "2+" },
   { label: "Projects Completed", value: "50+" },
   { label: "Happy Clients", value: "30+" },
   { label: "Job Success", value: "100%" },

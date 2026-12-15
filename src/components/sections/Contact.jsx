@@ -1,41 +1,44 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mail, MapPin, Phone, CheckCircle, AlertCircle } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { personalInfo } from '@/data/content';
 
 export default function Contact() {
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState(null);
+  const isSubmitting = status === 'submitting';
 
-  const handleChange = (e) => {
-    setFormState({ ...formState, [e.target.name]: e.target.value });
-  };
+  useEffect(() => {
+    if (status !== 'success' && status !== 'error') return;
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
+    const timeout = setTimeout(() => setStatus(null), 5000);
+    return () => clearTimeout(timeout);
+  }, [status]);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
+    const formData = new URLSearchParams(new FormData(form));
+    setStatus('submitting');
+
     try {
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'contact',
-          ...formState,
-        }).toString(),
+        body: formData.toString(),
       });
 
       if (response.ok) {
+        form.reset();
         setStatus('success');
-        setFormState({ name: '', email: '', message: '' });
       } else {
         setStatus('error');
       }
-    } catch (error) {
+    } catch {
       setStatus('error');
     }
-
-    setTimeout(() => setStatus(null), 5000);
   };
 
   return (
@@ -45,8 +48,8 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <motion.div 
-            initial={{ opacity: 0, x: -30 }} 
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} 
             transition={{ duration: 0.5 }}
           >
@@ -102,16 +105,14 @@ export default function Contact() {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, x: 30 }} 
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} 
             transition={{ duration: 0.5 }}
           >
             <form 
               name="contact" 
               method="POST" 
-              data-netlify="true" 
-              netlify-honeypot="bot-field"
               onSubmit={handleSubmit} 
               className="glass-card p-6 md:p-8"
             >
@@ -124,8 +125,7 @@ export default function Contact() {
                   type="text" 
                   id="name" 
                   name="name" 
-                  value={formState.name} 
-                  onChange={handleChange} 
+                  readOnly={isSubmitting}
                   required
                   className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors"
                   placeholder="Your name" 
@@ -138,8 +138,7 @@ export default function Contact() {
                   type="email" 
                   id="email" 
                   name="email" 
-                  value={formState.email} 
-                  onChange={handleChange} 
+                  readOnly={isSubmitting}
                   required
                   className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors"
                   placeholder="your.email@example.com" 
@@ -151,8 +150,7 @@ export default function Contact() {
                 <textarea 
                   id="message" 
                   name="message" 
-                  value={formState.message} 
-                  onChange={handleChange} 
+                  readOnly={isSubmitting}
                   required 
                   rows={5}
                   className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors resize-none"
@@ -161,20 +159,20 @@ export default function Contact() {
               </div>
 
               {status === 'success' && (
-                <div className="flex items-center gap-2 text-green-400 mb-4">
+                <div role="status" className="flex items-center gap-2 text-green-400 mb-4">
                   <CheckCircle size={20} />
                   <span>Message sent successfully!</span>
                 </div>
               )}
               {status === 'error' && (
-                <div className="flex items-center gap-2 text-red-400 mb-4">
+                <div role="alert" className="flex items-center gap-2 text-red-400 mb-4">
                   <AlertCircle size={20} />
                   <span>Something went wrong. Please try again.</span>
                 </div>
               )}
 
-              <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
-                Send Message <Send size={18} />
+              <button type="submit" disabled={isSubmitting} className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                {isSubmitting ? 'Sending…' : 'Send Message'} <Send size={18} />
               </button>
             </form>
           </motion.div>

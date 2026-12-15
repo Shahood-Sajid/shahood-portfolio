@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, ExternalLink, Download } from 'lucide-react';
+import { ArrowDown, Briefcase, FileUser } from 'lucide-react';
 import { scrollToSection } from '@/lib/utils';
 import { personalInfo, socialLinks } from '@/data/content';
 
@@ -65,7 +65,7 @@ export default function Hero() {
           </button>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="flex items-center justify-center gap-6">
+        <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           {socialLinks.github && (
             <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
               className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors hover:scale-110 transform duration-200">
@@ -80,14 +80,14 @@ export default function Hero() {
           )}
           {socialLinks.upwork && (
             <a href={socialLinks.upwork} target="_blank" rel="noopener noreferrer"
-              className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <ExternalLink size={24} />
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors hover:scale-110 transform duration-200">
+              <Briefcase size={20} aria-hidden="true" /> Upwork
             </a>
           )}
           {personalInfo.resumeUrl && (
-            <a href={personalInfo.resumeUrl} download
-              className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <Download size={24} />
+            <a href={personalInfo.resumeUrl} download aria-label="Download resume"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors hover:scale-110 transform duration-200">
+              <FileUser size={20} aria-hidden="true" /> Resume
             </a>
           )}
         </motion.div>

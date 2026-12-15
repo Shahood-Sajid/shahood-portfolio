@@ -1,17 +1,14 @@
 export const personalInfo = {
   name: "Shahood Sajid",
   title: "AI Engineer",
-  email: "shahoodsajid77.com",
-  phone: "+1 (555) 123-4567",
+  email: "shahoodsajid77@gmail.com",
+  phone: "+92-3431258641",
   location: "Karachi, Pakistan",
-  bio: `I'm a passionate developer with 2 years of experience...
-        
-        Throughout my career, I've worked with startups and enterprises...
-        
-        When I'm not coding, I explore new technologies and contribute to open-source.`,
-  resumeUrl: "/resume.pdf",
+  bio: `I’m a Backend AI Engineer who builds AI chat, document Q&A with source citations, and data analysis tools.
+I help teams bring these tools to production with Python backends and self-hosted models.`,
+  resumeUrl: "/Resume.pdf",
   availability: "Available for freelance",
-  profileImage: "/images/profile.jpg",
+  profileImage: "/images/1775804693408.jpeg",
 };
 
 export const socialLinks = {

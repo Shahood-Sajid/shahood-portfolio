@@ -1,6 +1,7 @@
-import { Github, Linkedin, ExternalLink } from 'lucide-react';
-import { scrollToSection } from '@/lib/utils';
-import { personalInfo, navLinks, socialLinks } from '@/data/content';
+import { Briefcase, Github, Linkedin, Mail } from 'lucide-react';
+import { personalInfo, socialLinks } from '@/data/content';
+
+const connectLinkClass = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-black/10 dark:border-white/10">
       <div className="container-custom py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="mb-8 flex flex-col gap-8 md:flex-row md:justify-between">
           <div>
             <h3 className="text-xl font-bold gradient-text mb-4">
               {personalInfo.name.split(' ')[0]}<span className="text-neutral-400 dark:text-neutral-400">.</span>
@@ -20,42 +21,33 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-neutral-900 dark:text-white font-semibold mb-4">Quick Links</h4>
-            <div className="grid grid-cols-2 gap-2">
-              {navLinks.map((link) => (
-                <button key={link.name} onClick={() => scrollToSection(link.href)}
-                  className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white text-sm text-left">
-                  {link.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
             <h4 className="text-neutral-900 dark:text-white font-semibold mb-4">Connect</h4>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap items-center gap-1 md:gap-x-0 lg:gap-x-2">
               {socialLinks.github && (
                 <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
-                  className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5">
+                  aria-label="GitHub" className={connectLinkClass}>
                   <Github size={20} />
                 </a>
               )}
               {socialLinks.linkedin && (
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer"
-                  className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5">
+                  aria-label="LinkedIn" className={connectLinkClass}>
                   <Linkedin size={20} />
                 </a>
               )}
               {socialLinks.upwork && (
                 <a href={socialLinks.upwork} target="_blank" rel="noopener noreferrer"
-                  className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5">
-                  <ExternalLink size={20} />
+                  className={`${connectLinkClass} text-sm font-medium`}>
+                  <Briefcase size={20} aria-hidden="true" /> Upwork
+                </a>
+              )}
+              {personalInfo.email && (
+                <a href={`mailto:${personalInfo.email}`} aria-label="Send email" title="Send email"
+                  className={connectLinkClass}>
+                  <Mail size={20} aria-hidden="true" />
                 </a>
               )}
             </div>
-            <a href={`mailto:${personalInfo.email}`} className="text-neutral-500 dark:text-neutral-400 hover:text-primary-400 text-sm mt-4 block">
-              {personalInfo.email}
-            </a>
           </div>
         </div>
 

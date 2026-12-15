@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, Github, Linkedin } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn, scrollToSection } from '@/lib/utils';
-import { personalInfo, navLinks, socialLinks } from '@/data/content';
+import { personalInfo, navLinks } from '@/data/content';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -65,8 +65,8 @@ export default function Navbar() {
       isScrolled ? 'bg-white/80 dark:bg-neutral-950/80 backdrop-blur-lg border-b border-black/10 dark:border-white/10' : 'bg-transparent'
     )}>
       <div className="container-custom">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <button onClick={() => handleNavClick('hero')} className="text-xl md:text-2xl font-bold gradient-text">
+        <div className="flex h-16 items-center justify-between md:grid md:h-20 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <button onClick={() => handleNavClick('hero')} className="text-xl font-bold gradient-text md:max-w-full md:truncate md:justify-self-start md:text-2xl">
             {personalInfo.name.split(' ')[0]}<span className="text-neutral-500 dark:text-neutral-400">.</span>
           </button>
 
@@ -82,21 +82,6 @@ export default function Navbar() {
                 {link.name}
               </button>
             ))}
-          </div>
-
-          <div className="hidden md:flex items-center gap-4">
-            {socialLinks.github && (
-              <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
-                className="transition-colors text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white">
-                <Github size={20} />
-              </a>
-            )}
-            {socialLinks.linkedin && (
-              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer"
-                className="transition-colors text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white">
-                <Linkedin size={20} />
-              </a>
-            )}
           </div>
 
           <button

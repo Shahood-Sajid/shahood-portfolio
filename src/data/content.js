@@ -4,8 +4,7 @@ export const personalInfo = {
   email: "shahoodsajid77@gmail.com",
   phone: "+92-3431258641",
   location: "Karachi, Pakistan",
-  bio: `I’m a Backend AI Engineer who builds AI chat, document Q&A with source citations, and data analysis tools.
-I help teams bring these tools to production with Python backends and self-hosted models.`,
+  bio: `You bring the vision, I bring the AI expertise. I help founders and agencies turn ambitious ideas into scalable, production-ready AI products, from intelligent agents and RAG systems to end-to-end AI solutions. Let's build something impactful together.`,
   resumeUrl: "/Resume.pdf",
   availability: "Available for freelance",
   profileImage: "/images/1775804693408.jpeg",

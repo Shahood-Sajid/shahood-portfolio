@@ -4,36 +4,29 @@ import { personalInfo } from '@/data/content';
 
 export default function About() {
   return (
-    <section id="about" className="section-padding">
+    <section id="about" className="py-12 md:py-16">
       <div className="container-custom">
-        <SectionHeading title="About Me" subtitle="Get to know me better" />
+        <SectionHeading title="About Me" className="mb-8 md:mb-10" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Profile Image */}
+        <div className="mx-auto grid max-w-4xl grid-cols-1 items-start gap-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative">
-            <div className="relative w-full max-w-md mx-auto">
-              {/* Glow Effect */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary-500 to-primary-700 rounded-2xl opacity-20 blur-xl" />
-              {/* Image */}
-              <div className="relative glass-card p-2 overflow-hidden">
-                <img src={personalInfo.profileImage} alt={personalInfo.name}
-                  className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
-              </div>
+            viewport={{ once: true }} transition={{ duration: 0.6 }}
+            className="relative w-44 max-w-full justify-self-center md:w-full md:justify-self-start">
+            <div className="pointer-events-none absolute -inset-2 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-700 opacity-20 blur-xl" />
+            <div className="relative glass-card overflow-hidden p-1.5">
+              <img src={personalInfo.profileImage} alt={personalInfo.name}
+                className="aspect-square w-full rounded-xl object-cover" loading="lazy" />
             </div>
           </motion.div>
 
-          {/* Bio Content */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            {/* Bio */}
-            <div className="prose prose-invert prose-lg">
-              {personalInfo.bio.split('\n\n').map((paragraph, index) => (
-                <p key={index} className="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">
-                  {paragraph.trim()}
-                </p>
-              ))}
-            </div>
+            viewport={{ once: true }} transition={{ duration: 0.6 }}
+            className="space-y-4 text-left text-neutral-600 dark:text-neutral-300 md:pt-2">
+            {personalInfo.bio.split('\n\n').map((paragraph, index) => (
+              <p key={index} className="leading-relaxed md:text-lg md:leading-8">
+                {paragraph.trim()}
+              </p>
+            ))}
           </motion.div>
         </div>
       </div>

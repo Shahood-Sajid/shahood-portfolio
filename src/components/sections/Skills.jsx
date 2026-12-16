@@ -21,21 +21,11 @@ export default function Skills() {
               </div>
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Technical</h3>
             </div>
-            <div className="space-y-4">
+            <ul className="flex flex-wrap gap-2">
               {skills.technical.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-neutral-700 dark:text-neutral-300">{skill.name}</span>
-                    <span className="text-neutral-400 dark:text-neutral-500">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
-                    <motion.div initial={{ width: 0 }} whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }} transition={{ duration: 1, ease: 'easeOut' }}
-                      className="h-full bg-gradient-to-r from-primary-500 to-primary-600 rounded-full" />
-                  </div>
-                </div>
+                <li key={skill} className="skill-badge">{skill}</li>
               ))}
-            </div>
+            </ul>
           </motion.div>
 
           {/* Tools */}
@@ -49,11 +39,11 @@ export default function Skills() {
               </div>
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Tools & Platforms</h3>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2">
               {skills.tools.map((tool) => (
-                <span key={tool} className="skill-badge">{tool}</span>
+                <li key={tool} className="skill-badge">{tool}</li>
               ))}
-            </div>
+            </ul>
           </motion.div>
 
           {/* Soft Skills */}

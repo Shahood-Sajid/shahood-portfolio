@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn, scrollToSection } from '@/lib/utils';
-import { personalInfo, navLinks } from '@/data/content';
+import { personalInfo, navLinks, testimonials } from '@/data/content';
+
+const visibleNavLinks = navLinks.filter((link) => link.href !== 'testimonials' || testimonials.length > 0);
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,7 +17,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 50);
       
       // Find active section
-      const sections = navLinks.map(link => link.href);
+      const sections = visibleNavLinks.map(link => link.href);
       sections.unshift('hero');
       
       for (const section of sections.reverse()) {
@@ -71,7 +73,7 @@ export default function Navbar() {
           </button>
 
           <div className="hidden md:flex items-center gap-5 lg:gap-8">
-            {navLinks.map((link) => (
+            {visibleNavLinks.map((link) => (
               <button key={link.name} onClick={() => handleNavClick(link.href)}
                 className={cn(
                   "transition-colors text-sm font-medium",
@@ -105,7 +107,7 @@ export default function Navbar() {
           <motion.div id="mobile-navigation" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
             className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain backdrop-blur-lg border-b bg-white/95 dark:bg-neutral-950/95 border-black/10 dark:border-white/10">
             <div className="container-custom py-4 flex flex-col gap-4">
-              {navLinks.map((link) => (
+              {visibleNavLinks.map((link) => (
                 <a key={link.name} href={`#${link.href}`} onClick={(event) => handleMobileLinkClick(event, link.href)}
                   aria-current={activeSection === link.href ? 'location' : undefined}
                   className={cn(

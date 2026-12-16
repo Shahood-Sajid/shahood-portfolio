@@ -7,6 +7,7 @@ import Experience from '@/components/sections/Experience';
 import Education from '@/components/sections/Education';
 import Skills from '@/components/sections/Skills';
 import Portfolio from '@/components/sections/Portfolio';
+import Testimonials from '@/components/sections/Testimonials';
 import Contact from '@/components/sections/Contact';
 import AnimatedBackground from '@/components/ui/AnimatedBackground';
 import FloatingOrbs from '@/components/ui/FloatingOrbs';
@@ -34,7 +35,8 @@ function App() {
           <Experience />
           <Education />
           <Skills />
-          <Portfolio />
+          {/*<Portfolio />*/}
+          <Testimonials/>
           <Contact />
         </main>
         

@@ -15,14 +15,13 @@ export default function Footer() {
               {personalInfo.name.split(' ')[0]}<span className="text-neutral-400 dark:text-neutral-400">.</span>
             </h3>
             <p className="text-neutral-500 dark:text-neutral-400 text-sm">
-              {personalInfo.title} based in {personalInfo.location}.<br />
-              {personalInfo.availability}
+              {personalInfo.title} based in {personalInfo.location}.
             </p>
           </div>
 
           <div>
-            <h4 className="text-neutral-900 dark:text-white font-semibold mb-4">Connect</h4>
-            <div className="flex flex-wrap items-center gap-1 md:gap-x-0 lg:gap-x-2">
+            <h4 className="mb-4 text-center font-semibold text-neutral-900 dark:text-white">Connect</h4>
+            <div className="flex flex-wrap items-center justify-center gap-1 md:gap-x-0 lg:gap-x-2">
               {socialLinks.github && (
                 <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
                   aria-label="GitHub" className={connectLinkClass}>

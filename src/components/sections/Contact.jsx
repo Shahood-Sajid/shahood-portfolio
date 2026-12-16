@@ -61,13 +61,13 @@ export default function Contact() {
             <div className="space-y-4 mb-8">
               <a 
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-4 text-neutral-700 dark:text-neutral-300 hover:text-primary-400 transition-colors group"
+                className="flex items-center gap-4 text-neutral-700 dark:text-neutral-300 hover:text-primary-700 dark:hover:text-primary-400 transition-colors group"
               >
                 <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center group-hover:bg-primary-500/20 transition-colors">
-                  <Mail className="text-primary-400" size={20} />
+                  <Mail className="text-primary-700 dark:text-primary-400" size={20} />
                 </div>
                 <div>
-                  <p className="text-sm text-neutral-400 dark:text-neutral-500">Email</p>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-500">Email</p>
                   <p>{personalInfo.email}</p>
                 </div>
               </a>
@@ -75,13 +75,13 @@ export default function Contact() {
               {personalInfo.phone && (
                 <a 
                   href={`tel:${personalInfo.phone}`}
-                  className="flex items-center gap-4 text-neutral-700 dark:text-neutral-300 hover:text-primary-400 transition-colors group"
+                  className="flex items-center gap-4 text-neutral-700 dark:text-neutral-300 hover:text-primary-700 dark:hover:text-primary-400 transition-colors group"
                 >
                   <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center group-hover:bg-primary-500/20 transition-colors">
-                    <Phone className="text-primary-400" size={20} />
+                    <Phone className="text-primary-700 dark:text-primary-400" size={20} />
                   </div>
                   <div>
-                    <p className="text-sm text-neutral-400 dark:text-neutral-500">Phone</p>
+                    <p className="text-sm text-neutral-600 dark:text-neutral-500">Phone</p>
                     <p>{personalInfo.phone}</p>
                   </div>
                 </a>
@@ -89,16 +89,16 @@ export default function Contact() {
 
               <div className="flex items-center gap-4 text-neutral-700 dark:text-neutral-300">
                 <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center">
-                  <MapPin className="text-primary-400" size={20} />
+                  <MapPin className="text-primary-700 dark:text-primary-400" size={20} />
                 </div>
                 <div>
-                  <p className="text-sm text-neutral-400 dark:text-neutral-500">Location</p>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-500">Location</p>
                   <p>{personalInfo.location}</p>
                 </div>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-500/10 text-green-400 rounded-full border border-green-500/20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-500/10 text-green-800 dark:text-green-400 rounded-full border border-green-500/20">
               <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
               {personalInfo.availability}
             </div>
@@ -127,7 +127,7 @@ export default function Contact() {
                   name="name" 
                   readOnly={isSubmitting}
                   required
-                  className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors"
+                  className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors"
                   placeholder="Your name" 
                 />
               </div>
@@ -140,7 +140,7 @@ export default function Contact() {
                   name="email" 
                   readOnly={isSubmitting}
                   required
-                  className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors"
+                  className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors"
                   placeholder="your.email@example.com" 
                 />
               </div>
@@ -153,19 +153,19 @@ export default function Contact() {
                   readOnly={isSubmitting}
                   required 
                   rows={5}
-                  className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-white dark:bg-neutral-800/50 border border-neutral-200 dark:border-white/10 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:border-primary-500 transition-colors resize-none"
                   placeholder="Tell me about your project..." 
                 />
               </div>
 
               {status === 'success' && (
-                <div role="status" className="flex items-center gap-2 text-green-400 mb-4">
+                <div role="status" className="flex items-center gap-2 text-green-800 dark:text-green-400 mb-4">
                   <CheckCircle size={20} />
                   <span>Message sent successfully!</span>
                 </div>
               )}
               {status === 'error' && (
-                <div role="alert" className="flex items-center gap-2 text-red-400 mb-4">
+                <div role="alert" className="flex items-center gap-2 text-red-700 dark:text-red-400 mb-4">
                   <AlertCircle size={20} />
                   <span>Something went wrong. Please try again.</span>
                 </div>

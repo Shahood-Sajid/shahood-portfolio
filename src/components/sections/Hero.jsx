@@ -40,7 +40,7 @@ export default function Hero() {
       <motion.div className="container-custom relative z-10 text-center"
         variants={containerVariants} initial="hidden" animate="visible">
         
-        <motion.p variants={itemVariants} className="text-primary-400 font-medium mb-4 text-lg">
+        <motion.p variants={itemVariants} className="text-primary-700 dark:text-primary-400 font-medium mb-4 text-lg">
           Hello, I'm
         </motion.p>
 
@@ -96,7 +96,7 @@ export default function Hero() {
       <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2"
         initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5 }}>
         <button onClick={() => scrollToSection('about')}
-          className="flex flex-col items-center gap-2 text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          className="flex flex-col items-center gap-2 text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors">
           <span className="text-xs uppercase tracking-widest">Scroll</span>
           <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
             <ArrowDown size={20} />

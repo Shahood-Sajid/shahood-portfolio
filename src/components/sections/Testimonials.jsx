@@ -25,12 +25,12 @@ export default function Testimonials() {
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} size={16}
-                    className={i < testimonial.rating ? 'text-yellow-400 fill-yellow-400' : 'text-neutral-600'} />
+                    className={i < testimonial.rating ? 'fill-amber-700 text-amber-700 dark:fill-yellow-400 dark:text-yellow-400' : 'text-neutral-400 dark:text-neutral-600'} />
                 ))}
               </div>
 
               {/* Review Text */}
-              <p className="text-neutral-300 mb-6 italic">"{testimonial.text}"</p>
+              <p className="text-neutral-700 dark:text-neutral-300 mb-6 italic">"{testimonial.text}"</p>
 
               {/* Client Info */}
               <div className="flex items-center gap-3">
@@ -39,14 +39,14 @@ export default function Testimonials() {
                     className="w-12 h-12 rounded-full object-cover" />
                 ) : (
                   <div className="w-12 h-12 rounded-full bg-primary-500/20 flex items-center justify-center">
-                    <span className="text-primary-400 font-bold">
+                    <span className="text-primary-700 dark:text-primary-400 font-bold">
                       {testimonial.name.charAt(0)}
                     </span>
                   </div>
                 )}
                 <div>
-                  <h4 className="text-white font-semibold">{testimonial.name}</h4>
-                  <p className="text-neutral-500 text-sm">{testimonial.title}, {testimonial.company}</p>
+                  <h4 className="text-neutral-900 dark:text-white font-semibold">{testimonial.name}</h4>
+                  <p className="text-neutral-600 dark:text-neutral-400 text-sm">{testimonial.title}, {testimonial.company}</p>
                 </div>
               </div>
             </motion.div>

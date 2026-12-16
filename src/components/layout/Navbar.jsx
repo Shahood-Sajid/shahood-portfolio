@@ -1,16 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn, scrollToSection } from '@/lib/utils';
 import { personalInfo, navLinks, testimonials } from '@/data/content';
 
 const visibleNavLinks = navLinks.filter((link) => link.href !== 'testimonials' || testimonials.length > 0);
 
-export default function Navbar() {
+export default function Navbar({ isDark, onThemeToggle }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const pendingSection = useRef(null);
+  const themeToggleLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,7 +79,7 @@ export default function Navbar() {
                 className={cn(
                   "transition-colors text-sm font-medium",
                   activeSection === link.href
-                    ? "text-primary-400"
+                    ? "text-primary-700 dark:text-primary-400"
                     : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                 )}>
                 {link.name}
@@ -86,19 +87,30 @@ export default function Navbar() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              pendingSection.current = null;
-              setIsMenuOpen(!isMenuOpen);
-            }}
-            aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
-            aria-expanded={isMenuOpen}
-            aria-controls={isMenuOpen ? 'mobile-navigation' : undefined}
-            className="md:hidden p-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-2 md:justify-self-end">
+            <button
+              type="button"
+              onClick={onThemeToggle}
+              aria-label={themeToggleLabel}
+              title={themeToggleLabel}
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-200 bg-white/80 text-primary-700 transition-colors hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:border-white/10 dark:bg-neutral-900/80 dark:text-primary-400 dark:hover:bg-neutral-800"
+            >
+              {isDark ? <Moon size={19} aria-hidden="true" /> : <Sun size={20} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                pendingSection.current = null;
+                setIsMenuOpen(!isMenuOpen);
+              }}
+              aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={isMenuOpen}
+              aria-controls={isMenuOpen ? 'mobile-navigation' : undefined}
+              className="md:hidden p-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -113,7 +125,7 @@ export default function Navbar() {
                   className={cn(
                     "py-2 text-left font-medium",
                     activeSection === link.href
-                      ? "text-primary-400"
+                      ? "text-primary-700 dark:text-primary-400"
                       : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                   )}>
                   {link.name}

@@ -26,9 +26,9 @@ export default function Experience() {
                     <div className="flex items-start justify-between flex-wrap gap-4 mb-4">
                       <div>
                         <h3 className="text-xl md:text-2xl font-bold text-neutral-900 dark:text-white">{exp.title}</h3>
-                        <p className="text-primary-400 font-medium mt-1">{exp.company}</p>
+                        <p className="text-primary-700 dark:text-primary-400 font-medium mt-1">{exp.company}</p>
                       </div>
-                      <span className="px-3 py-1 text-xs font-medium bg-primary-500/10 text-primary-400 rounded-full border border-primary-500/20">
+                      <span className="skill-badge text-xs font-medium">
                         {exp.type}
                       </span>
                     </div>

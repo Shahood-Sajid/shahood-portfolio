@@ -18,12 +18,12 @@ export default function Education() {
               
               {/* Icon */}
               <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-500/20 transition-colors">
-                <GraduationCap className="text-primary-400" size={24} />
+                <GraduationCap className="text-primary-700 dark:text-primary-400" size={24} />
               </div>
 
               {/* Degree & Institution */}
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-2">{edu.degree}</h3>
-              <p className="text-primary-400 font-medium mb-4">{edu.institution}</p>
+              <p className="text-primary-700 dark:text-primary-400 font-medium mb-4">{edu.institution}</p>
 
               {/* Meta */}
               <div className="flex flex-wrap gap-4 text-sm text-neutral-500 dark:text-neutral-400 mb-4">

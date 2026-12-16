@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function FloatingOrbs() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-60 dark:opacity-100">
       {/* Large gradient orb - top right */}
       <motion.div
         className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-blue-500/30 dark:from-blue-500/20 to-purple-500/30 dark:to-purple-500/20 rounded-full blur-3xl"

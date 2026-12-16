@@ -17,7 +17,7 @@ export default function Skills() {
             className="glass-card p-6 md:p-8 hover:border-primary-500/30 transition-all duration-300">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-primary-500/10 rounded-lg flex items-center justify-center">
-                <Code className="text-primary-400" size={20} />
+                <Code className="text-primary-700 dark:text-primary-400" size={20} />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Technical</h3>
             </div>
@@ -35,7 +35,7 @@ export default function Skills() {
             className="glass-card p-6 md:p-8 hover:border-primary-500/30 transition-all duration-300">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-primary-500/10 rounded-lg flex items-center justify-center">
-                <Wrench className="text-primary-400" size={20} />
+                <Wrench className="text-primary-700 dark:text-primary-400" size={20} />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Tools & Platforms</h3>
             </div>
@@ -53,7 +53,7 @@ export default function Skills() {
             className="glass-card p-6 md:p-8 hover:border-primary-500/30 transition-all duration-300">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-primary-500/10 rounded-lg flex items-center justify-center">
-                <Users className="text-primary-400" size={20} />
+                <Users className="text-primary-700 dark:text-primary-400" size={20} />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Soft Skills</h3>
             </div>

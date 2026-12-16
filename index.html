@@ -8,6 +8,19 @@
     <meta name="description" content="Professional portfolio showcasing my work and skills." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let savedTheme;
+      try {
+        savedTheme = window.localStorage.getItem('portfolio-theme');
+      } catch {
+        // Use the system preference when browser storage is unavailable.
+      }
+      const nextTheme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme
+        : (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+    </script>
   </head>
   <body>
     <!-- Netlify registers the React contact form from this HTML at deploy time. -->

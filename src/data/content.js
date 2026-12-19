@@ -38,8 +38,8 @@ export const experiences = [
     endDate: "Present",
     location: "Remote",
     description: [
-      "Built a multi-tenant Python backend serving 60+ users, with real-time chat streaming, agent tool calling, and persistent chat memory across sessions using Mem0 and MongoDB",
-      "Engineered a document Q&A pipeline that achieved 97–98% accuracy on answers with source citations using MongoDB Atlas Vector Search, keyword search, and Qwen reranking",
+      "Built a multi-tenant Python backend serving 60+ users, with real-time chat streaming, agentic AI, and persistent chat memory across sessions",
+      "Engineered a document Q&A pipeline that achieved 97–98% accuracy on answers with source citations",
       /*"Deployed Qwen, Gemma, and Surya OCR on self-hosted GPU servers using SGLang, vLLM, and Docker, eliminating third-party LLM API costs"*/,
       "Built a Python sandbox that let AI assistants analyze spreadsheets and generate downloadable files. Hardened it with AST-based code validation, prompt injection defenses, and per-session file access controls, blocking unauthorized code executed paths"
     ],
@@ -54,7 +54,7 @@ export const experiences = [
     endDate: "Present",
     location: "Remote",
     description: [
-      "Founding engineer of the AI team who developed prompts for teacher and student workflows",
+      "Desinged prompts for teacher and student workflows",
       "Designed complex Pydantic json structures, resulting accurate LLM responses",
       "Reduced token costing by implementing prompt caching techniques",
     ],

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Briefcase, FileUser } from 'lucide-react';
 import { scrollToSection } from '@/lib/utils';
-import { personalInfo, socialLinks } from '@/data/content';
+import { personalInfo, socialLinks, testimonials } from '@/data/content';
 
 const GithubIcon = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -57,9 +57,16 @@ export default function Hero() {
         </motion.p>
 
         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          {/*
           <button onClick={() => scrollToSection('portfolio')} className="btn-primary flex items-center gap-2">
             View My Work <ArrowDown size={18} />
           </button>
+          */}
+          {testimonials.length > 0 && (
+            <a href="#testimonials" className="btn-primary flex items-center gap-2">
+              View My Testimonials <ArrowDown size={18} aria-hidden="true" />
+            </a>
+          )}
           <button onClick={() => scrollToSection('contact')} className="btn-secondary">
             Get In Touch
           </button>

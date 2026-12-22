@@ -130,7 +130,7 @@ export const testimonials = [
     name: "Francesco D'Angelo",
     title: "Product Owner",
     company: "Vertical AI - Medico+",
-    text: "Shahood is an extremely valuable professional with strong backgrond and technical expertise. He was also able to accomplish everything within the expected deadline providing often also a business perspective on the work required. I would definitely suggest him for your AI/ML related projects.",
+    text: "Shahood is an extremely valuable professional with strong background and technical expertise. He was also able to accomplish everything within the expected deadline providing often also a business perspective on the work required. I would definitely suggest him for your AI/ML related projects.",
     rating: 5,
   },
 ];
